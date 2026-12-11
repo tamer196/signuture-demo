@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature pad · Signature Demo</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("signuture-demo:theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t})();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span>Signature Demo</a>
+    <nav class="app-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Signature pad</a></li>
+        <li><a href="sign.html">Sign a document</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme"><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="container stack">
+    <div class="page-head">
+      <h1>Create your signature</h1>
+      <p>Draw it or type it, then download it or use it on a sample document. Nothing leaves your browser.</p>
+    </div>
+    <section class="panel stack" aria-label="Signature pad" id="pad-scope">
+      <fieldset>
+          <legend class="sr-only">Signature method</legend>
+          <div class="segmented">
+            <label><input type="radio" name="mode" value="draw" id="mode-draw" checked><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Draw</label>
+            <label><input type="radio" name="mode" value="type">Aa&nbsp;Type</label>
+          </div>
+        </fieldset>
+        <div class="type-panel stack" hidden>
+          <div class="field">
+            <label for="typed-name">Your name</label>
+            <input type="text" id="typed-name" autocomplete="name" maxlength="60" spellcheck="false">
+          </div>
+          <fieldset>
+            <legend>Signature style</legend>
+            <div class="fonts">
+              <label class="font-card"><input type="radio" name="script-font" value="f-flowing" checked><span class="sample f-flowing" aria-hidden="true">Your name</span><span class="name">Flowing</span></label>
+              <label class="font-card"><input type="radio" name="script-font" value="f-formal"><span class="sample f-formal" aria-hidden="true">Your name</span><span class="name">Formal</span></label>
+              <label class="font-card"><input type="radio" name="script-font" value="f-hand"><span class="sample f-hand" aria-hidden="true">Your name</span><span class="name">Handwritten</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="toolbar">
+          <fieldset>
+            <legend>Pen colour</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="pen-color" value="black" checked><span class="swatch" style="background:#111111"></span>Black</label>
+              <label class="choice"><input type="radio" name="pen-color" value="blue"><span class="swatch" style="background:#1D3FBF"></span>Blue</label>
+              <label class="choice"><input type="radio" name="pen-color" value="green"><span class="swatch" style="background:#0B6B3A"></span>Green</label>
+            </div>
+          </fieldset>
+          <fieldset class="width-field">
+            <legend>Pen width</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="pen-width" value="thin"><span class="stroke" style="height:2px"></span>Thin</label>
+              <label class="choice"><input type="radio" name="pen-width" value="medium" checked><span class="stroke" style="height:3px"></span>Medium</label>
+              <label class="choice"><input type="radio" name="pen-width" value="thick"><span class="stroke" style="height:5px"></span>Thick</label>
+            </div>
+          </fieldset>
+          <div class="btn-row history" role="group" aria-label="Edit">
+            <button class="btn btn-ghost" type="button" data-act="undo" aria-keyshortcuts="Control+Z"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+            <button class="btn btn-ghost" type="button" data-act="redo" aria-keyshortcuts="Control+Shift+Z Control+Y"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Redo</button>
+            <button class="btn btn-ghost" type="button" data-act="clear"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Clear</button>
+          </div>
+        </div>
+        <div class="pad is-empty" id="pad">
+          <canvas role="img" aria-label="Signature drawing area" aria-describedby="pad-help"></canvas>
+          <div class="pad-typed f-flowing" aria-hidden="true" hidden></div>
+          <div class="pad-guide" aria-hidden="true"></div>
+          <div class="pad-hint" aria-hidden="true">Sign here</div>
+        </div>
+        <p class="hint" id="pad-help">Draw with a mouse, pen or finger. Using a keyboard? Choose <strong>Type</strong> instead.</p>
+    </section>
+    <section class="panel" aria-labelledby="export-title">
+      <div class="export-head"><h2 id="export-title">Download or copy</h2><p class="hint" id="export-hint">Draw your signature first.</p></div>
+      <div class="btn-row">
+        <button class="btn" type="button" data-export="png" aria-describedby="export-hint" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PNG</button>
+        <button class="btn" type="button" data-export="jpeg" aria-describedby="export-hint" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download JPEG</button>
+        <button class="btn" type="button" data-export="svg" aria-describedby="export-hint" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download SVG</button>
+        <button class="btn" type="button" data-export="copy" aria-describedby="export-hint" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy as data URL</button>
+      </div>
+    </section>
+    <section class="panel cta" aria-labelledby="cta-title">
+      <div><h2 id="cta-title">Use it on a document</h2><p class="hint">Fill in a short form, place your signature on a one-page sample agreement and download it as a PDF.</p></div>
+      <a class="btn btn-primary" href="sign.html">Sign a sample document<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </section>
+  </div>
+</main>
+<footer class="app-footer">
+  <div class="container">
+    <p>Signature Demo, a portfolio project by Tamer Shamma. Everything happens in your browser: nothing is uploaded or stored.</p>
+    <ul aria-label="Project links">
+      <li><a href="https://tamer196.github.io/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to the portfolio</a></li>
+      <li><a href="https://github.com/tamer196/signuture-demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Source code on GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="toasts" aria-live="polite"></div>
+<script type="module">
+import { createPad, toast, download } from "./assets/app.js";
+const btns = document.querySelectorAll("[data-export]"), hint = document.getElementById("export-hint");
+const pad = createPad(document.getElementById("pad-scope"), (empty, s) => {
+  btns.forEach((b) => (b.disabled = empty));
+  hint.textContent = empty ? (s.mode === "draw" ? "Draw your signature first." : "Type your name first.") : "Transparent background for PNG and SVG; white for JPEG.";
+});
+btns.forEach((b) => b.addEventListener("click", async () => {
+  const f = b.dataset.export;
+  if (f === "png") { download(pad.toDataURL("image/png"), "signature.png"); toast("Downloaded signature.png"); }
+  if (f === "jpeg") { download(pad.toDataURL("image/jpeg"), "signature.jpg"); toast("Downloaded signature.jpg"); }
+  if (f === "svg") toast("Prototype: the app downloads signature.svg (signature_pad toSVG()).");
+  if (f === "copy") { try { await navigator.clipboard.writeText(pad.toDataURL()); toast("Copied the PNG data URL to the clipboard."); } catch { toast("Couldn't copy: the browser blocked clipboard access. Use Download PNG instead.", "error"); } }
+}));
+</script>
+</body>
+</html>

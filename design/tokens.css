@@ -1,0 +1,147 @@
+/* GENERATED from design/tokens.json by design/tools/build-tokens.mjs. Do not edit by hand. */
+:root {
+  --font-family-ui: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-script-flowing: "Dancing Script Variable", "Dancing Script", cursive;
+  --font-family-script-formal: "Great Vibes", cursive;
+  --font-family-script-handwritten: "Caveat Variable", Caveat, cursive;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-size-h1: clamp(1.625rem, 1.4rem + 1.1vw, 2.125rem);
+  --font-size-h2: 1.25rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-label: 0.9375rem;
+  --font-leading-tight: 1.2;
+  --font-leading-body: 1.55;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --size-container: 60rem;
+  --size-target: 2.75rem;
+  --size-pad-height: clamp(11.25rem, 32vw + 4rem, 18rem);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-paper: 0 1px 2px rgb(28 27 24 / 0.08), 0 6px 20px rgb(28 27 24 / 0.08);
+  --shadow-toast: 0 4px 12px rgb(0 0 0 / 0.18);
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pen-thin-min: 0.5;
+  --pen-thin-max: 1.5;
+  --pen-medium-min: 1;
+  --pen-medium-max: 2.5;
+  --pen-thick-min: 2;
+  --pen-thick-max: 4.5;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #F6F4EF;
+  --color-surface: #FFFFFF;
+  --color-surface2: #EFECE5;
+  --color-text: #1C1B18;
+  --color-text-muted: #5A5650;
+  --color-border: #DDD8CE;
+  --color-border-strong: #857F74;
+  --color-primary: #2847C4;
+  --color-primary-hover: #1F3AA3;
+  --color-on-primary: #FFFFFF;
+  --color-primary-soft: #E7ECFC;
+  --color-danger: #B42318;
+  --color-danger-soft: #FDECEA;
+  --color-success: #0A6B47;
+  --color-success-soft: #E3F4EC;
+  --color-disabled-text: #8C877E;
+  --color-disabled-bg: #EFECE5;
+  --color-focus: #2847C4;
+  --color-paper: #FFFFFF;
+  --color-paper-edge: #DDD8CE;
+  --color-paper-line: #8A8478;
+  --color-paper-hint: #6B665C;
+  --color-ink-black: #111111;
+  --color-ink-blue: #1D3FBF;
+  --color-ink-green: #0B6B3A;
+  --color-scrim: rgb(28 27 24 / 0.45);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #131418;
+  --color-surface: #1C1E24;
+  --color-surface2: #24272F;
+  --color-text: #ECEAE5;
+  --color-text-muted: #ABA79F;
+  --color-border: #33363E;
+  --color-border-strong: #7A7F8A;
+  --color-primary: #93AEFF;
+  --color-primary-hover: #B4C6FF;
+  --color-on-primary: #0E1530;
+  --color-primary-soft: #1E2747;
+  --color-danger: #FF8C82;
+  --color-danger-soft: #3A1D1B;
+  --color-success: #5FD3A0;
+  --color-success-soft: #16302A;
+  --color-disabled-text: #7E7B75;
+  --color-disabled-bg: #24272F;
+  --color-focus: #93AEFF;
+  --color-paper: #FFFFFF;
+  --color-paper-edge: #3B3E47;
+  --color-paper-line: #8A8478;
+  --color-paper-hint: #6B665C;
+  --color-ink-black: #111111;
+  --color-ink-blue: #1D3FBF;
+  --color-ink-green: #0B6B3A;
+  --color-scrim: rgb(0 0 0 / 0.6);
+}
+
+/* No JS / no stored choice: follow the OS. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: #131418;
+    --color-surface: #1C1E24;
+    --color-surface2: #24272F;
+    --color-text: #ECEAE5;
+    --color-text-muted: #ABA79F;
+    --color-border: #33363E;
+    --color-border-strong: #7A7F8A;
+    --color-primary: #93AEFF;
+    --color-primary-hover: #B4C6FF;
+    --color-on-primary: #0E1530;
+    --color-primary-soft: #1E2747;
+    --color-danger: #FF8C82;
+    --color-danger-soft: #3A1D1B;
+    --color-success: #5FD3A0;
+    --color-success-soft: #16302A;
+    --color-disabled-text: #7E7B75;
+    --color-disabled-bg: #24272F;
+    --color-focus: #93AEFF;
+    --color-paper: #FFFFFF;
+    --color-paper-edge: #3B3E47;
+    --color-paper-line: #8A8478;
+    --color-paper-hint: #6B665C;
+    --color-ink-black: #111111;
+    --color-ink-blue: #1D3FBF;
+    --color-ink-green: #0B6B3A;
+    --color-scrim: rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+  }
+}

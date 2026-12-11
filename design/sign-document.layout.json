@@ -1,0 +1,220 @@
+{
+  "$description": "A4 portrait layout of the signed sample document (PORT-49 → PORT-22, ADR-010). Port 1:1 to src/app/sign/sign-document.layout.ts. All lengths in mm from the page's top-left corner; font sizes in pt (1 pt = 0.3528 mm). Every y is the TOP of the text box: call jsPDF text() with { baseline: 'top' }, and in the HTML preview use top: calc(y * var(--mm)). Text font: IBM Plex Sans TTF (Regular 400, SemiBold 600), fallback Helvetica.",
+  "page": {
+    "format": "a4",
+    "orientation": "portrait",
+    "width": 210,
+    "height": 297,
+    "unit": "mm"
+  },
+  "margin": {
+    "top": 20,
+    "right": 22,
+    "bottom": 18,
+    "left": 22
+  },
+  "contentWidth": 166,
+  "colors": {
+    "text": "#1C1B18",
+    "muted": "#5A5650",
+    "rule": "#DDD8CE",
+    "accent": "#2847C4",
+    "signatureLine": "#1C1B18"
+  },
+  "font": {
+    "family": "IBM Plex Sans",
+    "fallback": "helvetica",
+    "regular": "IBMPlexSans-Regular.ttf",
+    "semibold": "IBMPlexSans-SemiBold.ttf"
+  },
+  "elements": {
+    "headerLabel": {
+      "x": 22,
+      "y": 20,
+      "size": 7.5,
+      "weight": 600,
+      "color": "muted",
+      "letterSpacing": 0.12,
+      "uppercase": true,
+      "text": "Sample document"
+    },
+    "headerRef": {
+      "x": 188,
+      "y": 20,
+      "align": "right",
+      "size": 7.5,
+      "weight": 400,
+      "color": "muted",
+      "text": "Reference SD-{yyyyMMdd}"
+    },
+    "accentRule": {
+      "x": 22,
+      "y": 25.5,
+      "width": 166,
+      "height": 0.6,
+      "color": "accent"
+    },
+    "title": {
+      "x": 22,
+      "y": 32,
+      "size": 20,
+      "weight": 600,
+      "color": "text",
+      "text": "Sample Service Agreement"
+    },
+    "subtitle": {
+      "x": 22,
+      "y": 42,
+      "maxWidth": 166,
+      "size": 9.5,
+      "weight": 400,
+      "color": "muted",
+      "lineHeight": 4.6,
+      "text": "Between Example Services (the Provider) and the person named below (the Client)."
+    },
+    "body": {
+      "x": 22,
+      "y": 54,
+      "maxWidth": 166,
+      "size": 10,
+      "weight": 400,
+      "color": "text",
+      "lineHeight": 5.0,
+      "paragraphGap": 2.5,
+      "clauseNumber": {
+        "x": 22,
+        "weight": 600
+      },
+      "clauseText": {
+        "x": 29,
+        "maxWidth": 159
+      },
+      "bottomLimit": 165
+    },
+    "signatureSectionLabel": {
+      "x": 22,
+      "y": 172,
+      "size": 7.5,
+      "weight": 600,
+      "color": "muted",
+      "letterSpacing": 0.12,
+      "uppercase": true,
+      "text": "Signed by the Client"
+    },
+    "signatureBox": {
+      "x": 22,
+      "y": 178,
+      "width": 92,
+      "height": 32,
+      "fit": "contain",
+      "anchor": "bottom-left",
+      "$note": "Trim transparent edges of the signature image first, then scale to fit; the image's bottom sits on the signature line."
+    },
+    "signatureLine": {
+      "x1": 22,
+      "x2": 114,
+      "y": 210,
+      "width": 0.3,
+      "color": "signatureLine"
+    },
+    "signatureCaption": {
+      "x": 22,
+      "y": 212.5,
+      "size": 7.5,
+      "weight": 400,
+      "color": "muted",
+      "text": "Signature of the Client"
+    },
+    "nameLabel": {
+      "x": 124,
+      "y": 186,
+      "size": 7.5,
+      "weight": 400,
+      "color": "muted",
+      "text": "Full name"
+    },
+    "nameValue": {
+      "x": 124,
+      "y": 190.5,
+      "maxWidth": 64,
+      "size": 11,
+      "minSize": 9,
+      "weight": 600,
+      "color": "text",
+      "overflow": "shrink to minSize, then truncate with an ellipsis"
+    },
+    "nameRule": {
+      "x1": 124,
+      "x2": 188,
+      "y": 196.5,
+      "width": 0.2,
+      "color": "rule"
+    },
+    "dateLabel": {
+      "x": 124,
+      "y": 200.5,
+      "size": 7.5,
+      "weight": 400,
+      "color": "muted",
+      "text": "Date"
+    },
+    "dateValue": {
+      "x": 124,
+      "y": 205,
+      "size": 11,
+      "weight": 600,
+      "color": "text",
+      "format": "Intl.DateTimeFormat(locale, { dateStyle: 'long' })"
+    },
+    "dateRule": {
+      "x1": 124,
+      "x2": 188,
+      "y": 210,
+      "width": 0.2,
+      "color": "rule"
+    },
+    "footerRule": {
+      "x1": 22,
+      "x2": 188,
+      "y": 277,
+      "width": 0.2,
+      "color": "rule"
+    },
+    "footerText": {
+      "x": 105,
+      "y": 280,
+      "align": "center",
+      "maxWidth": 166,
+      "size": 7.5,
+      "weight": 400,
+      "color": "muted",
+      "text": "Sample document, generated in your browser by Signature Demo. No data left your device."
+    }
+  },
+  "clauses": [
+    [
+      "Services.",
+      "The Provider agrees to deliver the sample services described in this document to the Client. This agreement exists only to demonstrate an electronic signature flow."
+    ],
+    [
+      "Term.",
+      "This sample agreement starts on the date shown below and ends thirty (30) days later, unless both parties agree in writing to end it sooner."
+    ],
+    [
+      "Fees.",
+      "No fees are payable under this sample agreement. Any amounts shown in a demo are invented."
+    ],
+    [
+      "Confidentiality.",
+      "Each party keeps the other party's non-public information confidential during the term and for one year after it ends."
+    ],
+    [
+      "No legal effect.",
+      "This is a sample document. It creates no rights or obligations and must not be used as a real contract."
+    ],
+    [
+      "Signature.",
+      "By signing below, the Client confirms that the name and date shown are correct."
+    ]
+  ]
+}
