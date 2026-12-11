@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign a sample document · Signature Demo</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("signuture-demo:theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t})();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span>Signature Demo</a>
+    <nav class="app-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Signature pad</a></li>
+        <li><a href="sign.html" aria-current="page">Sign a document</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme"><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="container">
+    <div class="page-head">
+      <h1>Sign a sample document</h1>
+      <p>A one-page sample agreement with invented text. Nothing you enter leaves your browser.</p>
+    </div>
+    <ol class="stepper" aria-label="Progress">
+      <li data-step="1"><span class="step-label">Your details</span></li>
+      <li data-step="2"><span class="step-label">Sign</span></li>
+      <li data-step="3"><span class="step-label">Download</span></li>
+    </ol>
+
+    <!-- Step 1 -->
+    <section class="flow flow--split" data-panel="1" aria-labelledby="s1-title">
+      <form class="panel stack" id="form-details" novalidate>
+        <h2 id="s1-title" tabindex="-1">Step 1 of 3: Your details</h2>
+        <div class="error-summary" id="s1-errors" role="alert" tabindex="-1" hidden></div>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <p class="hint" id="full-name-hint">As it should appear under the signature. Invented names are fine.</p>
+          <p class="error" id="full-name-error" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16v.5"/></svg><span>Enter your full name.</span></p>
+          <input type="text" id="full-name" autocomplete="name" maxlength="80" aria-describedby="full-name-hint full-name-error" required>
+        </div>
+        <div class="field">
+          <label for="sign-date">Date</label>
+          <p class="error" id="sign-date-error" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16v.5"/></svg><span>Enter a valid date.</span></p>
+          <input type="date" id="sign-date" aria-describedby="sign-date-error" required>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" type="submit">Continue<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </form>
+      <aside class="panel stack doc-text" aria-labelledby="doc-title">
+        <h2 id="doc-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg> Sample Service Agreement</h2>
+        <p class="hint">One page. Between Example Services (the Provider) and you (the Client). Invented text with no legal effect.</p>
+        <details><summary>Read the agreement</summary><ol><li><strong>Services.</strong> The Provider agrees to deliver the sample services described in this document to the Client. This agreement exists only to demonstrate an electronic signature flow.</li><li><strong>Term.</strong> This sample agreement starts on the date shown below and ends thirty (30) days later, unless both parties agree in writing to end it sooner.</li><li><strong>Fees.</strong> No fees are payable under this sample agreement. Any amounts shown in a demo are invented.</li><li><strong>Confidentiality.</strong> Each party keeps the other party's non-public information confidential during the term and for one year after it ends.</li><li><strong>No legal effect.</strong> This is a sample document. It creates no rights or obligations and must not be used as a real contract.</li><li><strong>Signature.</strong> By signing below, the Client confirms that the name and date shown are correct.</li></ol></details>
+      </aside>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="flow" data-panel="2" aria-labelledby="s2-title" hidden>
+      <form class="panel stack" id="form-sign" novalidate>
+        <h2 id="s2-title" tabindex="-1">Step 2 of 3: Sign</h2>
+        <div class="error-summary" id="s2-errors" role="alert" tabindex="-1" hidden></div>
+        <div class="stack" id="pad-scope">
+          <p class="error" id="pad-error" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16v.5"/></svg><span>Add your signature: draw it, or choose Type.</span></p>
+          <fieldset>
+          <legend class="sr-only">Signature method</legend>
+          <div class="segmented">
+            <label><input type="radio" name="mode" value="draw" id="mode-draw" checked><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Draw</label>
+            <label><input type="radio" name="mode" value="type">Aa&nbsp;Type</label>
+          </div>
+        </fieldset>
+        <div class="type-panel stack" hidden>
+          <div class="field">
+            <label for="typed-name">Your name</label>
+            <input type="text" id="typed-name" autocomplete="name" maxlength="60" spellcheck="false">
+          </div>
+          <fieldset>
+            <legend>Signature style</legend>
+            <div class="fonts">
+              <label class="font-card"><input type="radio" name="script-font" value="f-flowing" checked><span class="sample f-flowing" aria-hidden="true">Your name</span><span class="name">Flowing</span></label>
+              <label class="font-card"><input type="radio" name="script-font" value="f-formal"><span class="sample f-formal" aria-hidden="true">Your name</span><span class="name">Formal</span></label>
+              <label class="font-card"><input type="radio" name="script-font" value="f-hand"><span class="sample f-hand" aria-hidden="true">Your name</span><span class="name">Handwritten</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="toolbar">
+          <fieldset>
+            <legend>Pen colour</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="pen-color" value="black" checked><span class="swatch" style="background:#111111"></span>Black</label>
+              <label class="choice"><input type="radio" name="pen-color" value="blue"><span class="swatch" style="background:#1D3FBF"></span>Blue</label>
+              <label class="choice"><input type="radio" name="pen-color" value="green"><span class="swatch" style="background:#0B6B3A"></span>Green</label>
+            </div>
+          </fieldset>
+          <fieldset class="width-field">
+            <legend>Pen width</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="pen-width" value="thin"><span class="stroke" style="height:2px"></span>Thin</label>
+              <label class="choice"><input type="radio" name="pen-width" value="medium" checked><span class="stroke" style="height:3px"></span>Medium</label>
+              <label class="choice"><input type="radio" name="pen-width" value="thick"><span class="stroke" style="height:5px"></span>Thick</label>
+            </div>
+          </fieldset>
+          <div class="btn-row history" role="group" aria-label="Edit">
+            <button class="btn btn-ghost" type="button" data-act="undo" aria-keyshortcuts="Control+Z"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+            <button class="btn btn-ghost" type="button" data-act="redo" aria-keyshortcuts="Control+Shift+Z Control+Y"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Redo</button>
+            <button class="btn btn-ghost" type="button" data-act="clear"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Clear</button>
+          </div>
+        </div>
+        <div class="pad is-empty" id="pad">
+          <canvas role="img" aria-label="Signature drawing area" aria-describedby="pad-help"></canvas>
+          <div class="pad-typed f-flowing" aria-hidden="true" hidden></div>
+          <div class="pad-guide" aria-hidden="true"></div>
+          <div class="pad-hint" aria-hidden="true">Sign here</div>
+        </div>
+        <p class="hint" id="pad-help">Draw with a mouse, pen or finger. Using a keyboard? Choose <strong>Type</strong> instead.</p>
+        </div>
+        <label class="check" id="agree-wrap"><input type="checkbox" id="agree" aria-describedby="agree-error"><span>I have read the sample agreement and agree to sign it.</span></label>
+        <p class="error" id="agree-error" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16v.5"/></svg><span>Tick the box to agree to the sample agreement.</span></p>
+        <div class="btn-row"><button class="btn" type="button" data-go="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><button class="btn btn-primary" type="submit">Finish and sign</button></div>
+      </form>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="flow flow--split" data-panel="3" aria-labelledby="s3-title" hidden>
+      <div class="stack">
+        <div class="banner-success" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><strong>Document signed.</strong> Check the preview, then download your PDF.</span></div>
+        <div class="a4-wrap">
+          <div class="a4" role="img" aria-labelledby="a4-desc">
+            <p class="t  muted caps" style="left:calc(22 * var(--mm));top:calc(20 * var(--mm));font-size:calc(7.5 * var(--pt));font-weight:600">Sample document</p>
+            <p class="t  muted" style="right:calc(22 * var(--mm));top:calc(20 * var(--mm));font-size:calc(7.5 * var(--pt));font-weight:400">Reference SD-<span data-ref>20261208</span></p>
+            <span style="left:calc(22 * var(--mm));top:calc(25.5 * var(--mm));width:calc(166 * var(--mm));height:calc(0.6 * var(--mm));background:#2847C4"></span>
+            <p class="t " style="left:calc(22 * var(--mm));top:calc(32 * var(--mm));font-size:calc(20 * var(--pt));font-weight:600">Sample Service Agreement</p>
+            <p class="t muted" style="left:calc(22 * var(--mm));top:calc(42 * var(--mm));width:calc(166 * var(--mm));white-space:normal;font-size:calc(9.5 * var(--pt));line-height:calc(4.6 * var(--mm))">Between Example Services (the Provider) and the person named below (the Client).</p>
+            <div class="body" style="left:calc(22 * var(--mm));top:calc(54 * var(--mm));width:calc(166 * var(--mm));font-size:calc(10 * var(--pt))"><ol><li><span>1.</span><span><strong>Services.</strong> The Provider agrees to deliver the sample services described in this document to the Client. This agreement exists only to demonstrate an electronic signature flow.</span></li><li><span>2.</span><span><strong>Term.</strong> This sample agreement starts on the date shown below and ends thirty (30) days later, unless both parties agree in writing to end it sooner.</span></li><li><span>3.</span><span><strong>Fees.</strong> No fees are payable under this sample agreement. Any amounts shown in a demo are invented.</span></li><li><span>4.</span><span><strong>Confidentiality.</strong> Each party keeps the other party's non-public information confidential during the term and for one year after it ends.</span></li><li><span>5.</span><span><strong>No legal effect.</strong> This is a sample document. It creates no rights or obligations and must not be used as a real contract.</span></li><li><span>6.</span><span><strong>Signature.</strong> By signing below, the Client confirms that the name and date shown are correct.</span></li></ol></div>
+            <p class="t  muted caps" style="left:calc(22 * var(--mm));top:calc(172 * var(--mm));font-size:calc(7.5 * var(--pt));font-weight:600">Signed by the Client</p>
+            <div class="sig-img" style="left:calc(22 * var(--mm));top:calc(178 * var(--mm));width:calc(92 * var(--mm));height:calc(32 * var(--mm))"><img alt="" data-sig></div>
+            <span class="rule" style="left:calc(22 * var(--mm));width:calc(92 * var(--mm));top:calc(210 * var(--mm));border-top:calc(0.3 * var(--mm)) solid #1C1B18"></span>
+            <p class="t  muted" style="left:calc(22 * var(--mm));top:calc(212.5 * var(--mm));font-size:calc(7.5 * var(--pt));font-weight:400">Signature of the Client</p>
+            <p class="t  muted" style="left:calc(124 * var(--mm));top:calc(186 * var(--mm));font-size:calc(7.5 * var(--pt));font-weight:400">Full name</p>
+            <p class="t " style="left:calc(124 * var(--mm));top:calc(190.5 * var(--mm));font-size:calc(11 * var(--pt));font-weight:600;max-width:calc(64 * var(--mm));overflow:hidden;text-overflow:ellipsis"><span data-name></span></p>
+            <span class="rule" style="left:calc(124 * var(--mm));width:calc(64 * var(--mm));top:calc(196.5 * var(--mm));border-top:calc(0.2 * var(--mm)) solid #DDD8CE"></span>
+            <p class="t  muted" style="left:calc(124 * var(--mm));top:calc(200.5 * var(--mm));font-size:calc(7.5 * var(--pt));font-weight:400">Date</p>
+            <p class="t " style="left:calc(124 * var(--mm));top:calc(205 * var(--mm));font-size:calc(11 * var(--pt));font-weight:600"><span data-date></span></p>
+            <span class="rule" style="left:calc(124 * var(--mm));width:calc(64 * var(--mm));top:calc(210 * var(--mm));border-top:calc(0.2 * var(--mm)) solid #DDD8CE"></span>
+            <span class="rule" style="left:calc(22 * var(--mm));width:calc(166 * var(--mm));top:calc(277 * var(--mm));border-top:calc(0.2 * var(--mm)) solid #DDD8CE"></span>
+            <p class="t  muted" style="left:0;right:0;text-align:center;top:calc(280 * var(--mm));font-size:calc(7.5 * var(--pt));font-weight:400">Sample document, generated in your browser by Signature Demo. No data left your device.</p>
+          </div>
+          <p class="sr-only" id="a4-desc">Preview of the signed Sample Service Agreement: one A4 page with six short clauses, your signature on the signature line, your full name <span data-name></span> and the date <span data-date></span>.</p>
+        </div>
+      </div>
+      <div class="panel stack">
+        <h2 id="s3-title" tabindex="-1">Step 3 of 3: Download</h2>
+        <p class="hint">The PDF is created in your browser. File name: signed-sample-document.pdf</p>
+        <button class="btn btn-primary" type="button" id="dl-pdf"><span class="spinner" aria-hidden="true"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl">Download PDF</span></button>
+        <button class="btn" type="button" data-go="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Change signature</button>
+        <button class="btn btn-ghost" type="button" id="restart">Start over</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="app-footer">
+  <div class="container">
+    <p>Signature Demo, a portfolio project by Tamer Shamma. Everything happens in your browser: nothing is uploaded or stored.</p>
+    <ul aria-label="Project links">
+      <li><a href="https://tamer196.github.io/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to the portfolio</a></li>
+      <li><a href="https://github.com/tamer196/signuture-demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Source code on GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="toasts" aria-live="polite"></div>
+<script type="module">
+import { createPad, toast } from "./assets/app.js";
+const $ = (s) => document.querySelector(s);
+let step = 1;
+const pad = createPad($("#pad-scope"), (empty) => { if (!empty) { $("#pad-error").hidden = true; $("#pad").classList.remove("pad--invalid"); } });
+const today = new Date(); $("#sign-date").valueAsDate = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+function go(n, focus = true) {
+  step = n;
+  document.querySelectorAll("[data-panel]").forEach((p) => (p.hidden = +p.dataset.panel !== n));
+  document.querySelectorAll(".stepper li").forEach((li) => {
+    const s = +li.dataset.step; li.classList.toggle("is-done", s < n);
+    s === n ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current");
+  });
+  document.title = ["", "Your details", "Sign", "Download"][n] + " · Sign a sample document · Signature Demo";
+  if (focus) $("#s" + n + "-title").focus();
+}
+document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
+function summary(box, errs) {
+  if (!errs.length) { box.hidden = true; return; }
+  box.innerHTML = "<h2>" + (errs.length === 1 ? "There is a problem" : "There are " + errs.length + " problems") + "</h2><ul>" + errs.map(([id, m]) => '<li><a href="#' + id + '">' + m + "</a></li>").join("") + "</ul>";
+  box.hidden = false; box.focus();
+}
+function setErr(input, errEl, on) { errEl.hidden = !on; input.setAttribute("aria-invalid", String(on)); }
+$("#form-details").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#full-name").value.trim(), date = $("#sign-date").value;
+  const errs = [];
+  setErr($("#full-name"), $("#full-name-error"), !name); if (!name) errs.push(["full-name", "Enter your full name."]);
+  setErr($("#sign-date"), $("#sign-date-error"), !date); if (!date) errs.push(["sign-date", "Enter a valid date."]);
+  summary($("#s1-errors"), errs);
+  if (!errs.length) { if (!pad.state.name) pad.setName(name); go(2); }
+});
+$("#form-sign").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const errs = [];
+  const noSig = pad.isEmpty(), noAgree = !$("#agree").checked;
+  $("#pad-error").hidden = !noSig; $("#pad").classList.toggle("pad--invalid", noSig);
+  if (noSig) errs.push(["mode-draw", "Add your signature: draw it, or choose Type."]);
+  setErr($("#agree"), $("#agree-error"), noAgree); $("#agree-wrap").classList.toggle("is-invalid", noAgree);
+  if (noAgree) errs.push(["agree", "Tick the box to agree to the sample agreement."]);
+  summary($("#s2-errors"), errs);
+  if (errs.length) return;
+  const name = $("#full-name").value.trim(), d = $("#sign-date").valueAsDate;
+  document.querySelectorAll("[data-name]").forEach((n) => (n.textContent = name));
+  document.querySelectorAll("[data-date]").forEach((n) => (n.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeZone: "UTC" }).format(d)));
+  document.querySelector("[data-ref]").textContent = $("#sign-date").value.replaceAll("-", "");
+  document.querySelector("[data-sig]").src = pad.toDataURL("image/png");
+  go(3);
+});
+$("#dl-pdf").addEventListener("click", (e) => {
+  const b = e.currentTarget; b.setAttribute("aria-busy", "true"); b.disabled = true; b.querySelector(".lbl").textContent = "Preparing PDF…";
+  setTimeout(() => { b.removeAttribute("aria-busy"); b.disabled = false; b.querySelector(".lbl").textContent = "Download PDF"; toast("Prototype: the app downloads signed-sample-document.pdf (jsPDF)."); }, 900);
+});
+$("#restart").addEventListener("click", () => location.reload());
+go(1, false);
+</script>
+</body>
+</html>
