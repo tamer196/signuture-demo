@@ -1,0 +1,9 @@
+.git
+.env
+node_modules
+dist
+.angular
+.astro
+playwright-report
+test-results
+coverage
