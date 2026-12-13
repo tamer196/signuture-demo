@@ -1,0 +1,13 @@
+dist
+.angular
+coverage
+node_modules
+playwright-report
+test-results
+package-lock.json
+design/
+.github/
+docker/
+*.yaml
+trivy-secret.yaml
+scripts/

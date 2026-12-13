@@ -1,0 +1,29 @@
+<div class="pad" [class.is-empty]="!hasDrawing()" [class.pad--invalid]="signatureNeeded() === true">
+  <canvas
+    #canvas
+    role="img"
+    aria-label="Signature drawing area"
+    aria-describedby="pad-help"
+  ></canvas>
+  <div class="pad-guide" aria-hidden="true"></div>
+  @if (!hasDrawing()) {
+    <div class="pad-hint" aria-hidden="true">Sign here</div>
+  }
+</div>
+<p class="hint" id="pad-help">Draw with a mouse, pen or finger.</p>
+
+@if (signatureNeeded() === true) {
+  <p class="error" role="alert">Add your signature: draw it.</p>
+}
+
+<div class="btn-row">
+  <button type="button" class="btn btn-ghost" (click)="clearPad()">Clear</button>
+  <button type="button" class="btn btn-primary" (click)="savePad()">Save signature</button>
+</div>
+
+@if (signatureNeeded() === false) {
+  <div class="result">
+    <p class="hint">Your signature as an image (PNG data URL)</p>
+    <img [src]="signatureImg()" alt="Your saved signature" />
+  </div>
+}
