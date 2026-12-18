@@ -135,3 +135,108 @@ a {
   border-radius: var(--radius-lg);
   padding: clamp(1rem, 0.6rem + 1.5vw, 1.5rem);
 }
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+/* Form fields (sign flow; the pad's Type mode reuses them) */
+.field {
+  display: grid;
+  gap: var(--space-1);
+
+  label {
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-label);
+  }
+}
+
+input[type='text'],
+input[type='date'] {
+  width: 100%;
+  max-width: 26rem;
+  min-height: var(--size-target);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-danger);
+    box-shadow: inset 0 0 0 1px var(--color-danger);
+  }
+}
+
+.error {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  color: var(--color-danger);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.check {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-height: var(--size-target);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: 0.1rem 0 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  &.is-invalid input {
+    outline: 2px solid var(--color-danger);
+    outline-offset: 2px;
+  }
+}
+
+.agree {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.error-summary {
+  border: 2px solid var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+
+  h2 {
+    font-size: 1.0625rem;
+    color: var(--color-danger);
+    margin-bottom: var(--space-2);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  a {
+    color: var(--color-danger);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 var(--focus-width) var(--color-focus);
+  }
+}
+
+/* Component rules such as `display: grid` must not win against the hidden attribute. */
+[hidden] {
+  display: none !important;
+}

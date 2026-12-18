@@ -26,6 +26,7 @@
     "@angular/platform-browser": "^22.3.3",
     "@angular/router": "^22.3.3",
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "jspdf": "~4.2.1",
     "rxjs": "~7.8.0",
     "signature_pad": "^5.1.9",
     "tslib": "^2.3.0"
