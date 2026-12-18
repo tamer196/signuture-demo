@@ -1,0 +1,225 @@
+<div class="container page">
+  <div class="page-head">
+    <h1>Sign a sample document</h1>
+    <p>A one-page sample agreement with invented text. Nothing you enter leaves your browser.</p>
+  </div>
+
+  <ol class="stepper" aria-label="Progress">
+    @for (s of steps; track s.n) {
+      <li [class.is-done]="s.n < step()" [attr.aria-current]="s.n === step() ? 'step' : null">
+        <span class="step-label">{{ s.label }}</span>
+      </li>
+    }
+  </ol>
+
+  <!-- Step 1: your details -->
+  @if (step() === 1) {
+    <section class="flow flow--split" aria-labelledby="s1-title">
+      <form class="panel stack" novalidate (submit)="submitDetails($event)">
+        <h2 id="s1-title" tabindex="-1">Step 1 of 3: Your details</h2>
+        @if (shown1().length > 0) {
+          <div class="error-summary" id="s1-errors" role="alert" tabindex="-1">
+            <h2>{{ summaryHeading(shown1().length) }}</h2>
+            <ul>
+              @for (e of shown1(); track e.target) {
+                <li>
+                  <a [href]="'#' + e.target" (click)="focusField($event, e.target)">{{
+                    e.message
+                  }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <p class="hint" id="full-name-hint">
+            As it should appear under the signature. Invented names are fine.
+          </p>
+          @if (nameError(); as message) {
+            <p class="error" id="full-name-error">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7.5v5.5M12 16v.5" />
+              </svg>
+              <span>{{ message }}</span>
+            </p>
+          }
+          <input
+            type="text"
+            id="full-name"
+            autocomplete="name"
+            maxlength="80"
+            required
+            [value]="name()"
+            [attr.aria-invalid]="nameError() ? 'true' : null"
+            [attr.aria-describedby]="
+              nameError() ? 'full-name-hint full-name-error' : 'full-name-hint'
+            "
+            (input)="onText(name, $event)"
+          />
+        </div>
+        <div class="field">
+          <label for="sign-date">Date</label>
+          @if (dateError(); as message) {
+            <p class="error" id="sign-date-error">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7.5v5.5M12 16v.5" />
+              </svg>
+              <span>{{ message }}</span>
+            </p>
+          }
+          <input
+            type="date"
+            id="sign-date"
+            required
+            [value]="date()"
+            [attr.aria-invalid]="dateError() ? 'true' : null"
+            [attr.aria-describedby]="dateError() ? 'sign-date-error' : null"
+            (input)="onText(date, $event)"
+          />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="submit">
+            Continue
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </form>
+      <aside class="panel stack doc-text" aria-labelledby="doc-title">
+        <h2 id="doc-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 3h7l4 4v14H7z" />
+            <path d="M14 3v4h4M10 12h5M10 16h5" />
+          </svg>
+          Sample Service Agreement
+        </h2>
+        <p class="hint">
+          One page. Between Example Services (the Provider) and you (the Client). Invented text with
+          no legal effect.
+        </p>
+        <details>
+          <summary>Read the agreement</summary>
+          <ol>
+            @for (clause of clauses; track clause[0]) {
+              <li>
+                <strong>{{ clause[0] }}</strong> {{ clause[1] }}
+              </li>
+            }
+          </ol>
+        </details>
+      </aside>
+    </section>
+  }
+
+  <!-- Step 2: sign. Kept mounted (hidden) so the pad keeps its strokes when the user goes back. -->
+  <section class="flow" aria-labelledby="s2-title" [hidden]="step() !== 2">
+    <form class="panel stack" novalidate (submit)="submitSign($event)">
+      <h2 id="s2-title" tabindex="-1">Step 2 of 3: Sign</h2>
+      @if (shown2().length > 0) {
+        <div class="error-summary" id="s2-errors" role="alert" tabindex="-1">
+          <h2>{{ summaryHeading(shown2().length) }}</h2>
+          <ul>
+            @for (e of shown2(); track e.target) {
+              <li>
+                <a [href]="'#' + e.target" (click)="focusField($event, e.target)">{{
+                  e.message
+                }}</a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+      <div class="stack">
+        @if (signatureError(); as message) {
+          <p class="error" id="pad-error">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5v5.5M12 16v.5" />
+            </svg>
+            <span>{{ message }}</span>
+          </p>
+        }
+        <app-signature-pad [embedded]="true" [invalid]="!!signatureError()" />
+      </div>
+      <div class="agree">
+        <label class="check" [class.is-invalid]="agreeError()">
+          <input
+            type="checkbox"
+            id="agree"
+            [checked]="agreed()"
+            [attr.aria-invalid]="agreeError() ? 'true' : null"
+            [attr.aria-describedby]="agreeError() ? 'agree-error' : null"
+            (change)="onAgree($event)"
+          />
+          <span>I have read the sample agreement and agree to sign it.</span>
+        </label>
+        @if (agreeError(); as message) {
+          <p class="error" id="agree-error">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5v5.5M12 16v.5" />
+            </svg>
+            <span>{{ message }}</span>
+          </p>
+        }
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="button" (click)="go(1)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          Back
+        </button>
+        <button class="btn btn-primary" type="submit">Finish and sign</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Step 3: preview and download -->
+  @if (step() === 3 && signed(); as signature) {
+    <section class="flow flow--split" aria-labelledby="s3-title">
+      <div class="stack">
+        <div class="banner-success" role="status">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 12.5l2.5 2.5L16 9.5" />
+          </svg>
+          <span><strong>Document signed.</strong> Check the preview, then download your PDF.</span>
+        </div>
+        <app-sign-preview [name]="name().trim()" [date]="date()" [signature]="signature.dataUrl" />
+      </div>
+      <div class="panel stack">
+        <h2 id="s3-title" tabindex="-1">Step 3 of 3: Download</h2>
+        <p class="hint">The PDF is created in your browser. File name: {{ pdfFileName }}</p>
+        <button
+          class="btn btn-primary"
+          type="button"
+          [disabled]="preparing()"
+          [attr.aria-busy]="preparing() ? 'true' : null"
+          (click)="downloadPdf()"
+        >
+          @if (preparing()) {
+            <span class="spinner" aria-hidden="true"></span>
+            Preparing PDF…
+          } @else {
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+            </svg>
+            Download PDF
+          }
+        </button>
+        <button class="btn" type="button" (click)="go(2)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          Change signature
+        </button>
+        <button class="btn btn-ghost" type="button" (click)="startOver()">Start over</button>
+      </div>
+    </section>
+  }
+</div>

@@ -1,4 +1,15 @@
-<div class="pad" [class.is-empty]="!hasDrawing()" [class.pad--invalid]="signatureNeeded() === true">
+@if (loadedFromPad()) {
+  <p class="notice" role="status">Your signature from the pad is loaded. Clear it to sign again.</p>
+}
+
+<div
+  #padBox
+  id="signature"
+  tabindex="-1"
+  class="pad"
+  [class.is-empty]="!hasDrawing()"
+  [class.pad--invalid]="invalid() || signatureNeeded() === true"
+>
   <canvas
     #canvas
     role="img"
@@ -12,16 +23,18 @@
 </div>
 <p class="hint" id="pad-help">Draw with a mouse, pen or finger.</p>
 
-@if (signatureNeeded() === true) {
+@if (!embedded() && signatureNeeded() === true) {
   <p class="error" role="alert">Add your signature: draw it.</p>
 }
 
 <div class="btn-row">
   <button type="button" class="btn btn-ghost" (click)="clearPad()">Clear</button>
-  <button type="button" class="btn btn-primary" (click)="savePad()">Save signature</button>
+  @if (!embedded()) {
+    <button type="button" class="btn btn-primary" (click)="savePad()">Save signature</button>
+  }
 </div>
 
-@if (signatureNeeded() === false) {
+@if (!embedded() && signatureNeeded() === false) {
   <div class="result">
     <p class="hint">Your signature as an image (PNG data URL)</p>
     <img [src]="signatureImg()" alt="Your saved signature" />

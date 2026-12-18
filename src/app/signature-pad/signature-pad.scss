@@ -83,3 +83,15 @@
     border-radius: var(--radius-md);
   }
 }
+
+.notice {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+}
+
+.pad:focus-visible {
+  outline-offset: var(--focus-offset);
+}

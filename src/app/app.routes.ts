@@ -6,5 +6,10 @@ export const routes: Routes = [
     title: 'Signature pad · Signature Demo',
     loadComponent: () => import('./pad-page/pad-page').then((m) => m.PadPage),
   },
+  {
+    path: 'sign',
+    title: 'Your details · Sign a sample document · Signature Demo',
+    loadComponent: () => import('./sign/sign-page').then((m) => m.SignPage),
+  },
   { path: '**', redirectTo: '' },
 ];

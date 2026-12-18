@@ -1,0 +1,155 @@
+<div class="a4" role="img" aria-labelledby="a4-desc">
+  <p
+    class="t muted caps"
+    [style.left]="mm(L.headerLabel.x)"
+    [style.top]="mm(L.headerLabel.y)"
+    [style.font-size]="pt(L.headerLabel.size)"
+  >
+    Sample document
+  </p>
+  <p
+    class="t muted"
+    [style.right]="mm(L.page.width - L.headerRef.x)"
+    [style.top]="mm(L.headerRef.y)"
+    [style.font-size]="pt(L.headerRef.size)"
+  >
+    Reference SD-{{ reference() }}
+  </p>
+  <span
+    class="bar"
+    [style.left]="mm(L.accentRule.x)"
+    [style.top]="mm(L.accentRule.y)"
+    [style.width]="mm(L.accentRule.width)"
+    [style.height]="mm(L.accentRule.height)"
+    [style.background]="L.colors.accent"
+  ></span>
+  <p
+    class="t strong"
+    [style.left]="mm(L.title.x)"
+    [style.top]="mm(L.title.y)"
+    [style.font-size]="pt(L.title.size)"
+  >
+    {{ L.title.text }}
+  </p>
+  <p
+    class="muted wrap"
+    [style.left]="mm(L.subtitle.x)"
+    [style.top]="mm(L.subtitle.y)"
+    [style.width]="mm(L.subtitle.maxWidth)"
+    [style.font-size]="pt(L.subtitle.size)"
+    [style.line-height]="mm(L.subtitle.lineHeight)"
+  >
+    {{ L.subtitle.text }}
+  </p>
+  <ol
+    class="body"
+    [style.left]="mm(L.body.numberX)"
+    [style.top]="mm(L.body.y)"
+    [style.width]="mm(L.contentWidth)"
+    [style.font-size]="pt(L.body.size)"
+  >
+    @for (clause of clauses; track clause[0]; let i = $index) {
+      <li [style.padding-left]="mm(L.body.textX - L.body.numberX)">
+        <span class="num">{{ i + 1 }}.</span><strong>{{ clause[0] }}</strong> {{ clause[1] }}
+      </li>
+    }
+  </ol>
+  <p
+    class="t muted caps"
+    [style.left]="mm(L.signatureSectionLabel.x)"
+    [style.top]="mm(L.signatureSectionLabel.y)"
+    [style.font-size]="pt(L.signatureSectionLabel.size)"
+  >
+    Signed by the Client
+  </p>
+  <div
+    class="sig-img"
+    [style.left]="mm(L.signatureBox.x)"
+    [style.top]="mm(L.signatureBox.y)"
+    [style.width]="mm(L.signatureBox.width)"
+    [style.height]="mm(L.signatureBox.height)"
+  >
+    <img alt="" [src]="signature()" />
+  </div>
+  <span
+    class="rule"
+    [style.left]="mm(L.signatureLine.x1)"
+    [style.width]="mm(L.signatureLine.x2 - L.signatureLine.x1)"
+    [style.top]="mm(L.signatureLine.y)"
+    [style.border-top-width]="mm(L.signatureLine.width)"
+    [style.border-top-color]="L.colors.signatureLine"
+  ></span>
+  <p
+    class="t muted"
+    [style.left]="mm(L.signatureCaption.x)"
+    [style.top]="mm(L.signatureCaption.y)"
+    [style.font-size]="pt(L.signatureCaption.size)"
+  >
+    {{ L.signatureCaption.text }}
+  </p>
+  <p
+    class="t muted"
+    [style.left]="mm(L.nameLabel.x)"
+    [style.top]="mm(L.nameLabel.y)"
+    [style.font-size]="pt(L.nameLabel.size)"
+  >
+    {{ L.nameLabel.text }}
+  </p>
+  <p
+    class="t strong clip"
+    [style.left]="mm(L.nameValue.x)"
+    [style.top]="mm(L.nameValue.y)"
+    [style.max-width]="mm(L.nameValue.maxWidth)"
+    [style.font-size]="pt(L.nameValue.size)"
+  >
+    {{ name() }}
+  </p>
+  <span
+    class="rule"
+    [style.left]="mm(L.nameRule.x1)"
+    [style.width]="mm(L.nameRule.x2 - L.nameRule.x1)"
+    [style.top]="mm(L.nameRule.y)"
+    [style.border-top-width]="mm(L.nameRule.width)"
+    [style.border-top-color]="L.colors.rule"
+  ></span>
+  <p
+    class="t muted"
+    [style.left]="mm(L.dateLabel.x)"
+    [style.top]="mm(L.dateLabel.y)"
+    [style.font-size]="pt(L.dateLabel.size)"
+  >
+    {{ L.dateLabel.text }}
+  </p>
+  <p
+    class="t strong"
+    [style.left]="mm(L.dateValue.x)"
+    [style.top]="mm(L.dateValue.y)"
+    [style.font-size]="pt(L.dateValue.size)"
+  >
+    {{ longDate() }}
+  </p>
+  <span
+    class="rule"
+    [style.left]="mm(L.dateRule.x1)"
+    [style.width]="mm(L.dateRule.x2 - L.dateRule.x1)"
+    [style.top]="mm(L.dateRule.y)"
+    [style.border-top-width]="mm(L.dateRule.width)"
+    [style.border-top-color]="L.colors.rule"
+  ></span>
+  <span
+    class="rule"
+    [style.left]="mm(L.footerRule.x1)"
+    [style.width]="mm(L.footerRule.x2 - L.footerRule.x1)"
+    [style.top]="mm(L.footerRule.y)"
+    [style.border-top-width]="mm(L.footerRule.width)"
+    [style.border-top-color]="L.colors.rule"
+  ></span>
+  <p
+    class="t muted center"
+    [style.top]="mm(L.footerText.y)"
+    [style.font-size]="pt(L.footerText.size)"
+  >
+    {{ L.footerText.text }}
+  </p>
+</div>
+<p class="sr-only" id="a4-desc">{{ description() }}</p>
