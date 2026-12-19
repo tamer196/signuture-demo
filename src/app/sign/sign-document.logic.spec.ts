@@ -65,6 +65,15 @@ describe('sign-document logic', () => {
   });
 
   describe('dates', () => {
+    // The first Intl.DateTimeFormat call per locale loads ICU data lazily. In a busy Docker VM that
+    // alone can exceed the 5 s default test timeout (PORT-71), so pay for it here with a roomy hook
+    // timeout and keep the assertions themselves fast and deterministic.
+    beforeAll(() => {
+      for (const locale of ['en-US', 'en-GB']) {
+        formatLongDate('2026-12-08', locale);
+      }
+    }, 30_000);
+
     it('prefills today in local time as yyyy-MM-dd', () => {
       expect(todayIso(new Date(2026, 11, 8, 23, 59))).toBe('2026-12-08');
       expect(todayIso(new Date(2027, 0, 1, 0, 0))).toBe('2027-01-01');
