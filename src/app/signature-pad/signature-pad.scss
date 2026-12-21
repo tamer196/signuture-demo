@@ -60,30 +60,6 @@
     var(--shadow-paper);
 }
 
-.hint {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-small);
-}
-
-.error {
-  color: var(--color-danger);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-medium);
-}
-
-.result {
-  display: grid;
-  gap: var(--space-2);
-  justify-items: start;
-
-  img {
-    max-width: 100%;
-    background: var(--color-paper);
-    border: 1px solid var(--color-paper-edge);
-    border-radius: var(--radius-md);
-  }
-}
-
 .notice {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
@@ -94,4 +70,184 @@
 
 .pad:focus-visible {
   outline-offset: var(--focus-offset);
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+  padding: 0;
+}
+
+.pad--typed {
+  touch-action: auto;
+}
+
+.type-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Radio-styled controls (mode switch, chips, style cards): the real input covers the label and is invisible. */
+.segmented label,
+.choice,
+.font-card {
+  position: relative;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  &:has(input:focus-visible) {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+/* Draw / Type segmented radio group */
+.segmented {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  gap: 3px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface2);
+  border: 1px solid var(--color-border);
+  justify-self: start;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: calc(var(--size-target) - 6px);
+    min-width: 6rem;
+    padding: 0 var(--space-4);
+    border-radius: calc(var(--radius-md) - 3px);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+
+    &:has(input:checked) {
+      background: var(--color-surface);
+      color: var(--color-text);
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+    }
+  }
+}
+
+/* Pen colour / width chips */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-4) var(--space-5);
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-target);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+
+  &:has(input:checked) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+  }
+}
+
+.swatch {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 0.25);
+}
+
+.stroke {
+  width: 1.5rem;
+  background: currentColor;
+}
+
+.history {
+  margin-left: auto;
+}
+
+@media (max-width: 37.49rem) {
+  .history {
+    margin-left: 0;
+  }
+}
+
+/* Script style cards: always on paper, in both themes */
+.fonts {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.font-card {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  color: #1c1b18;
+
+  .sample {
+    font-size: 2rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .name {
+    font-size: var(--font-size-small);
+    color: #5a5650;
+  }
+
+  &:has(input:checked) {
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+  }
+}
+
+.f-flowing {
+  font-family: var(--font-family-script-flowing);
+}
+
+.f-formal {
+  font-family: var(--font-family-script-formal);
+}
+
+.f-handwritten {
+  font-family: var(--font-family-script-handwritten);
 }

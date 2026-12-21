@@ -2,13 +2,154 @@
   <p class="notice" role="status">Your signature from the pad is loaded. Clear it to sign again.</p>
 }
 
+<fieldset>
+  <legend class="sr-only">Signature method</legend>
+  <div class="segmented">
+    <label>
+      <input
+        type="radio"
+        name="pad-mode"
+        value="draw"
+        [checked]="mode() === 'draw'"
+        (change)="setMode('draw')"
+      />
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 20l4-1 11-11-3-3L5 16z" />
+        <path d="M14 6l3 3" />
+      </svg>
+      Draw
+    </label>
+    <label>
+      <input
+        type="radio"
+        name="pad-mode"
+        value="type"
+        [checked]="mode() === 'type'"
+        (change)="setMode('type')"
+      />
+      <span aria-hidden="true">Aa</span>&nbsp;Type
+    </label>
+  </div>
+</fieldset>
+
+@if (mode() === 'type') {
+  <div class="type-panel">
+    <div class="field">
+      <label for="typed-name">Your name</label>
+      <input
+        type="text"
+        id="typed-name"
+        autocomplete="name"
+        spellcheck="false"
+        [attr.maxlength]="nameMax"
+        [value]="typedName()"
+        (input)="onName($event)"
+      />
+    </div>
+    <fieldset>
+      <legend>Signature style</legend>
+      <div class="fonts">
+        @for (s of styles; track s.id) {
+          <label class="font-card">
+            <input
+              type="radio"
+              name="pad-script"
+              [value]="s.id"
+              [checked]="typedStyle() === s.id"
+              (change)="setStyle(s.id)"
+            />
+            <span class="sample" [class]="'f-' + s.id" aria-hidden="true">{{ sampleText() }}</span>
+            <span class="name">{{ s.label }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+  </div>
+}
+
+<div class="toolbar">
+  <fieldset>
+    <legend>Pen colour</legend>
+    <div class="choice-row">
+      @for (c of colors; track c.id) {
+        <label class="choice">
+          <input
+            type="radio"
+            name="pad-color"
+            [value]="c.id"
+            [checked]="color() === c.id"
+            (change)="setColor(c.id)"
+          />
+          <span class="swatch" [style.background]="c.value"></span>
+          {{ c.label }}
+        </label>
+      }
+    </div>
+  </fieldset>
+  @if (mode() === 'draw') {
+    <fieldset>
+      <legend>Pen width</legend>
+      <div class="choice-row">
+        @for (w of widths; track w.id) {
+          <label class="choice">
+            <input
+              type="radio"
+              name="pad-width"
+              [value]="w.id"
+              [checked]="width() === w.id"
+              (change)="setWidth(w.id)"
+            />
+            <span class="stroke" [style.height.px]="w.sample"></span>
+            {{ w.label }}
+          </label>
+        }
+      </div>
+    </fieldset>
+  }
+  <div class="btn-row history" role="group" aria-label="Edit">
+    <button
+      type="button"
+      class="btn btn-ghost"
+      aria-keyshortcuts="Control+Z Meta+Z"
+      [disabled]="!canUndo()"
+      (click)="undo()"
+    >
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 14L4 9l5-5" />
+        <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+      </svg>
+      Undo
+    </button>
+    <button
+      type="button"
+      class="btn btn-ghost"
+      aria-keyshortcuts="Control+Shift+Z Control+Y Meta+Shift+Z"
+      [disabled]="!canRedo()"
+      (click)="redo()"
+    >
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M15 14l5-5-5-5" />
+        <path d="M20 9H10a6 6 0 0 0 0 12h3" />
+      </svg>
+      Redo
+    </button>
+    <button type="button" class="btn btn-ghost" [disabled]="!canClear()" (click)="clear()">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+      </svg>
+      Clear
+    </button>
+  </div>
+</div>
+
 <div
   #padBox
   id="signature"
   tabindex="-1"
   class="pad"
-  [class.is-empty]="!hasDrawing()"
-  [class.pad--invalid]="invalid() || signatureNeeded() === true"
+  [class.is-empty]="!hasSignature()"
+  [class.pad--typed]="mode() === 'type'"
+  [class.pad--invalid]="invalid()"
 >
   <canvas
     #canvas
@@ -17,26 +158,10 @@
     aria-describedby="pad-help"
   ></canvas>
   <div class="pad-guide" aria-hidden="true"></div>
-  @if (!hasDrawing()) {
+  @if (!hasSignature()) {
     <div class="pad-hint" aria-hidden="true">Sign here</div>
   }
 </div>
-<p class="hint" id="pad-help">Draw with a mouse, pen or finger.</p>
-
-@if (!embedded() && signatureNeeded() === true) {
-  <p class="error" role="alert">Add your signature: draw it.</p>
-}
-
-<div class="btn-row">
-  <button type="button" class="btn btn-ghost" (click)="clearPad()">Clear</button>
-  @if (!embedded()) {
-    <button type="button" class="btn btn-primary" (click)="savePad()">Save signature</button>
-  }
-</div>
-
-@if (!embedded() && signatureNeeded() === false) {
-  <div class="result">
-    <p class="hint">Your signature as an image (PNG data URL)</p>
-    <img [src]="signatureImg()" alt="Your saved signature" />
-  </div>
-}
+<p class="hint" id="pad-help">
+  Draw with a mouse, pen or finger. Using a keyboard? Choose <strong>Type</strong> instead.
+</p>
