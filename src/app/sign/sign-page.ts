@@ -12,6 +12,7 @@ import {
 import { Title } from '@angular/platform-browser';
 import { SignatureStore } from '../core/signature.store';
 import { ToastService } from '../core/toast.service';
+import { TYPED_NAME_MAX_LENGTH } from '../signature-pad/pen-options';
 import { SignaturePadComponent } from '../signature-pad/signature-pad';
 import { PdfService } from './pdf.service';
 import { SignatureImage } from './pdf-writer';
@@ -105,6 +106,7 @@ export class SignPage {
       this.focusAfterRender('#s1-errors');
       return;
     }
+    this.prefillTypedName();
     this.go(2);
   }
 
@@ -120,7 +122,7 @@ export class SignPage {
       this.focusAfterRender('#s2-errors');
       return;
     }
-    const dataUrl = this.pad()?.toDataUrl();
+    const dataUrl = await this.pad()?.toDataUrl();
     if (!dataUrl) {
       return;
     }
@@ -162,6 +164,13 @@ export class SignPage {
       this.toasts.error('Couldn’t create the PDF. Try again.');
     } finally {
       this.preparing.set(false);
+    }
+  }
+
+  /** The typed signature starts from the full name, unless the user already typed one on the pad. */
+  private prefillTypedName(): void {
+    if (this.store.typedName().trim() === '') {
+      this.store.typedName.set(this.name().trim().slice(0, TYPED_NAME_MAX_LENGTH));
     }
   }
 

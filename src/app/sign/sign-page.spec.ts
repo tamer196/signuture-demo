@@ -46,6 +46,7 @@ describe('SignPage', () => {
     stubCanvas();
     await TestBed.configureTestingModule({ imports: [SignPage] }).compileComponents();
     TestBed.inject(SignatureStore).clear();
+    TestBed.inject(SignatureStore).mode.set('draw');
     fixture = TestBed.createComponent(SignPage);
     el = fixture.nativeElement as HTMLElement;
     document.body.appendChild(el);
@@ -132,5 +133,19 @@ describe('SignPage', () => {
     await fixture.whenStable();
     expect(q<HTMLInputElement>('#full-name').value).toBe('Ada Lovelace');
     expect(step2().hidden).toBe(true);
+  });
+
+  it('prefills the typed signature name from the full name', async () => {
+    await type('#full-name', 'Ada Lovelace');
+    await submit('form');
+    expect(TestBed.inject(SignatureStore).typedName()).toBe('Ada Lovelace');
+  });
+
+  it('keeps a name already typed on the pad when continuing', async () => {
+    const store = TestBed.inject(SignatureStore);
+    store.typedName.set('Ada L.');
+    await type('#full-name', 'Ada Lovelace');
+    await submit('form');
+    expect(store.typedName()).toBe('Ada L.');
   });
 });

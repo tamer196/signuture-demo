@@ -1,4 +1,9 @@
-@use '@fontsource-variable/ibm-plex-sans/wght.css';
+@use '@fontsource-variable/ibm-plex-sans/wght.css' as plex;
+// Script fonts of the typed signature (SIL OFL 1.1, self-hosted; UX Spec §1).
+@use '@fontsource-variable/dancing-script/wght.css' as dancing;
+@use '@fontsource-variable/caveat/wght.css' as caveat;
+@use '@fontsource/great-vibes/latin-400.css' as vibes-latin;
+@use '@fontsource/great-vibes/latin-ext-400.css' as vibes-ext;
 
 *,
 *::before,
