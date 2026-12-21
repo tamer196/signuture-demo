@@ -122,9 +122,34 @@ test('step 2 highlights a missing signature and an unticked agreement', async ({
     .filter({ hasText: 'There is a problem' })
     .getByRole('link', { name: /Add your signature/ })
     .click();
-  await expect(page.locator('.pad')).toBeFocused();
+  await expect(page.getByRole('radio', { name: 'Draw' })).toBeFocused();
   await drawStroke(page);
   await expect(page.locator('.pad')).not.toHaveClass(/pad--invalid/);
+});
+
+test('signs with a typed signature, prefilled from the full name, and downloads the PDF', async ({
+  page,
+}) => {
+  await openSignFlow(page);
+  await fillDetails(page);
+  await page.getByRole('radio', { name: /Type/ }).check();
+  await expect(page.getByRole('textbox', { name: 'Your name' })).toHaveValue(NAME);
+  await page.getByRole('radio', { name: 'Formal' }).check();
+  await page.getByLabel('I have read the sample agreement and agree to sign it.').check();
+  await page.getByRole('button', { name: 'Finish and sign' }).click();
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Step 3 of 3: Download' }),
+  ).toBeFocused();
+  await expect(
+    page
+      .getByRole('img', { name: /Preview of the signed Sample Service Agreement/ })
+      .locator('.sig-img img'),
+  ).toBeVisible();
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PDF' }).click();
+  const file = await download;
+  const bytes = await readFile((await file.path())!);
+  expect(bytes.subarray(0, 5).toString('latin1')).toBe('%PDF-');
 });
 
 test('a signature drawn on the pad page is carried into the flow', async ({ page }) => {
