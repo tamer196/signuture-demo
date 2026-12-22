@@ -16,7 +16,7 @@ const expectEqual = (what, actual, expected) => {
 };
 
 expectEqual('.nvmrc', read('.nvmrc').trim(), NODE_LINE);
-expectEqual('Dockerfile NODE_IMAGE major', first(read('Dockerfile'), /^ARG NODE_IMAGE=node:(\d+)\./m), NODE_LINE);
+expectEqual('Dockerfile node image major', first(read('Dockerfile'), /^FROM node:(\d+)\./m), NODE_LINE);
 expectEqual('compose.yaml node image major', first(read('compose.yaml'), /image:\s+node:(\d+)\./), NODE_LINE);
 expectEqual('@types/node (package.json) major', major(pkg['@types/node']), NODE_LINE);
 expectEqual('@types/node (lockfile) major', major(lockVersion('@types/node')), NODE_LINE);
