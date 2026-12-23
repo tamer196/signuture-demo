@@ -20,7 +20,7 @@ updates:
       - dependency-name: typescript      # Angular 22 compiler-cli requires typescript >=6.0 <6.1 (ADR-009); 7.x does not build
         update-types: ["version-update:semver-major"]
       # Repo-local (PORT-76): the Playwright image tag in compose.test.yaml must equal the locked @playwright/test
-      # (tests/unit/version-consistency.test.ts), and Dependabot bumps them in separate PRs, so each one fails alone.
+      # (scripts/check-versions.mjs), and Dependabot bumps them in separate PRs, so each one fails alone.
       # Bump them together by hand (PR "chore(deps): playwright x.y.z"). Security updates are not blocked.
       - dependency-name: "@playwright/test"
       - dependency-name: playwright-core
